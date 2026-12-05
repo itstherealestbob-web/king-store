@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KING SMP OFFICIAL STORE</title>
+<style>
+  :root {
+    --bg: #08090b;
+    --card: #101713;
+    --line: #26352b;
+    --text: #fff;
+    --muted: #aab7ad;
+    --amber: #d9b45b;
+    --orange: #c62838;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: 0; }
+
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 28px; height: 72px;
+    background: rgba(0,0,0,.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .logo { font-weight: 800; letter-spacing: .5px; font-size: 20px; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+  .brand-logo { width: 42px; height: 42px; object-fit: contain; border-radius: 12px; filter: drop-shadow(0 2px 8px rgba(217,180,91,.28)); }
+  .logo span { color: var(--amber); }
+  .brand-crown { color: #d9b45b !important; font-size: 34px; line-height: 1; text-shadow: 0 0 14px rgba(217,180,91,.4); }
+  .links { display: flex; gap: 32px; }
+  .links a { color: #cfcfcf; font-size: 16px; cursor: pointer; }
+  .links a:hover { color: var(--amber); }
+  .cart-btn {
+    background: transparent; color: var(--text);
+    border: 1px solid #2a2a2a; border-radius: 999px;
+    padding: 10px 14px 10px 20px; font-size: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .cart-btn b {
+    background: var(--amber); color: #000; border-radius: 999px;
+    min-width: 28px; height: 28px; display: inline-flex;
+    align-items: center; justify-content: center; font-size: 14px;
+  }
+
+
+  /* HERO */
+  .hero {
+    text-align: center; padding: 56px 20px 70px;
+    background: radial-gradient(ellipse at 50% 20%, rgba(217,180,91,.18), transparent 55%);
+  }
+  .hero .king { line-height: 1; }
+  .hero-logo { width: 116px; height: 116px; object-fit: contain; border-radius: 28px; filter: drop-shadow(0 8px 24px rgba(255,122,26,.35)); }
+  .hero-crown { color: #d9b45b; font-size: 104px; line-height: 1; text-shadow: 0 0 34px rgba(217,180,91,.42); }
+  .eyebrow {
+    color: var(--amber); font-weight: 700; font-size: 13px;
+    letter-spacing: 3px; text-transform: uppercase;
+  }
+  .hero .eyebrow { margin-top: 30px; }
+  h1 {
+    font-size: clamp(32px, 6.2vw, 76px); font-weight: 900; line-height: 1.08;
+    letter-spacing: -1.5px; margin-top: 30px;
+  }
+  h1 .grad {
+    background: linear-gradient(90deg, var(--amber), var(--orange));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p { color: var(--muted); font-size: 20px; margin-top: 22px; }
+  .cta { display: flex; gap: 14px; justify-content: center; margin-top: 34px; flex-wrap: wrap; }
+  .btn {
+    padding: 17px 32px; border-radius: 999px; font-weight: 700; font-size: 17px;
+    transition: transform .15s, background .15s;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer !important;
+  }
+  /* Keep the hand cursor over every part of the Browse buttons, including their text */
+  .btn, .btn * {
+    cursor: pointer !important;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: var(--amber); color: #000; }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid #2a2a2a; }
+  .scroll { margin-top: 56px; color: #777; font-size: 12px; letter-spacing: 3px; }
+  .scroll i { display: block; color: var(--amber); font-style: normal; margin-top: 8px; }
+
+
+  /* SECTIONS */
+  section { max-width: 1100px; margin: 0 auto; padding: 80px 28px 40px; scroll-margin-top: 72px; }
+  h2 { font-size: clamp(38px, 6vw, 64px); font-weight: 900; letter-spacing: -1px; margin-top: 10px; }
+  .sub { color: var(--muted); font-size: 18px; margin-top: 10px; }
+  .grid {
+    display: grid; gap: 24px; margin-top: 44px;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+    padding: 32px 30px; position: relative; display: flex; flex-direction: column;
+    transition: transform .2s, border-color .2s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: #3a2c10; }
+  .card.hot { border-color: #5b4210; background: #120f08; }
+  .badge {
+    position: absolute; top: 20px; right: 20px; background: var(--amber); color: #000;
+    font-weight: 800; font-size: 12px; letter-spacing: 1px; padding: 6px 14px; border-radius: 999px;
+  }
+  .icon {
+    width: 62px; height: 62px; border-radius: 16px; background: #181818;
+    border: 1px solid var(--line); display: flex; align-items: center; justify-content: center;
+    font-size: 30px;
+  }
+  .card h3 { font-size: 26px; margin-top: 26px; }
+  .card .tag { color: var(--muted); margin-top: 6px; }
+  .card ul { list-style: none; margin: 22px 0 28px; flex: 1; }
+  .card li { padding: 5px 0 5px 22px; position: relative; color: #e8e8e8; }
+  .card li::before {
+    content: ""; position: absolute; left: 0; top: 14px;
+    width: 7px; height: 7px; border-radius: 50%; background: var(--amber);
+  }
+  .buy {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    border-top: 1px solid var(--line); padding-top: 24px;
+  }
+  .price { font-size: 34px; font-weight: 800; }
+  .add {
+    background: var(--amber); color: #000; font-weight: 700; font-size: 16px;
+    padding: 14px 24px; border-radius: 999px; transition: transform .15s;
+  }
+  .add:hover { transform: scale(1.05); }
+  .add:disabled { background: #2a2a2a; color: #888; cursor: not-allowed; transform: none; }
+  .price { white-space: nowrap; }
+  .card h3 { margin-top: 6px; }
+  .icon + h3 { margin-top: 26px; }
+
+
+  /* KEY CARD THEMES */
+  /* Elite, Mythic, Legendary, Spawner: border slowly shifts from a lighter shade to a darker one and back */
+  .card.k-elite     { border: 2px solid #86efac; animation: eliteShift 3s ease-in-out infinite alternate; }
+  .card.k-mythic    { border: 2px solid #fca5a5; animation: mythicShift 3s ease-in-out infinite alternate; }
+  .card.k-legendary { border: 2px solid #fde68a; animation: legendaryShift 3s ease-in-out infinite alternate; }
+  /* Spawner: grey to black, with the same subtle orange outline and warm tint as the ULTRA rank card */
+  .card.k-spawner   { border: 2px solid #8a8a8a; background: #120f08;
+                      animation: spawnerShift 3s ease-in-out infinite alternate; }
+  @keyframes eliteShift {
+    from { border-color: #86efac; box-shadow: 0 0 26px rgba(134,239,172,.28); }
+    to   { border-color: #15803d; box-shadow: 0 0 20px rgba(21,128,61,.30); }
+  }
+  @keyframes mythicShift {
+    from { border-color: #fca5a5; box-shadow: 0 0 26px rgba(252,165,165,.28); }
+    to   { border-color: #991b1b; box-shadow: 0 0 20px rgba(153,27,27,.32); }
+  }
+  @keyframes legendaryShift {
+    from { border-color: #fde68a; box-shadow: 0 0 26px rgba(253,230,138,.28); }
+    to   { border-color: #a16207; box-shadow: 0 0 20px rgba(161,98,7,.32); }
+  }
+  @keyframes spawnerShift {
+    from { border-color: #8a8a8a; box-shadow: 0 0 0 1px #5b4210, 0 0 24px rgba(251,176,36,.14); }
+    to   { border-color: #000;    box-shadow: 0 0 0 1px #5b4210, 0 0 14px rgba(251,176,36,.06); }
+  }
+
+
+  /* Random: rainbow border that keeps spinning */
+  @property --ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+  .card.k-king {
+    border: 2px solid #ff9a1f;
+    background: linear-gradient(145deg, #241306, var(--card) 62%);
+    animation: kingGlow 3s ease-in-out infinite alternate;
+  }
+  @keyframes kingGlow {
+    from { border-color: #ffb52e; box-shadow: 0 0 18px rgba(255,165,0,.18); }
+    to   { border-color: #ff5a1f; box-shadow: 0 0 28px rgba(255,90,31,.32); }
+  }
+  .card.k-random {
+    border: 2px solid transparent;
+    background:
+      linear-gradient(var(--card), var(--card)) padding-box,
+      conic-gradient(from var(--ang), #ff0040, #ff9500, #ffee00, #22e55e, #00d0ff, #5a5cff, #d040ff, #ff0040) border-box;
+    animation: spin 4s linear infinite;
+  }
+  @keyframes spin { to { --ang: 360deg; } }
+
+
+  /* Christmas: border shifts green <-> red, snowflakes and presents fall inside */
+  .card.k-xmas {
+    border: 2px solid #22c55e; overflow: hidden;
+    animation: xmasBorder 3.5s ease-in-out infinite alternate;
+  }
+  @keyframes xmasBorder {
+    from { border-color: #22c55e; box-shadow: 0 0 26px rgba(34,197,94,.28); }
+    to   { border-color: #ef4444; box-shadow: 0 0 26px rgba(239,68,68,.28); }
+  }
+  .card.k-xmas > *:not(.fall) { position: relative; z-index: 1; }
+  .fall { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .flake { position: absolute; top: -14%; opacity: .75; animation: fall linear infinite; }
+  .flake i { display: block; width: 100%; height: 100%; animation: sway ease-in-out infinite alternate; }
+  .flake svg { width: 100%; height: 100%; display: block; }
+  @keyframes fall { from { top: -14%; } to { top: 106%; } }
+  @keyframes sway {
+    from { transform: translateX(-12px) rotate(-30deg); }
+    to   { transform: translateX(12px) rotate(30deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card.k-elite, .card.k-mythic, .card.k-legendary, .card.k-spawner,
+    .card.k-random, .card.k-xmas, .flake, .flake i { animation: none; }
+  }
+
+
+  .soon {
+    margin-top: 44px; border: 1px dashed #2a2a2a; border-radius: 22px;
+    padding: 70px 20px; text-align: center; background: #060606;
+  }
+  .soon .e { font-size: 44px; }
+  .soon h3 { font-size: 30px; margin-top: 12px; }
+  .soon p { color: var(--muted); margin-top: 6px; }
+
+
+  footer {
+    max-width: 1100px; margin: 60px auto 0; padding: 30px 28px 50px;
+    border-top: 1px solid var(--line); color: #666; font-size: 13px;
+  }
+
+
+  /* CART DRAWER */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 30;
+    opacity: 0; pointer-events: none; transition: opacity .25s;
+  }
+  .overlay.open { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed; top: 0; right: 0; height: 100%; width: min(440px, 100%);
+    background: #0b0b0b; border-left: 1px solid var(--line); z-index: 40;
+    transform: translateX(100%); transition: transform .3s;
+    display: flex; flex-direction: column;
+  }
+  .drawer.open { transform: none; }
+  .d-head { display: flex; justify-content: space-between; align-items: center; padding: 26px 28px; border-bottom: 1px solid var(--line); }
+  .d-head h4 { font-size: 22px; }
+  .x { background: #1a1a1a; color: #fff; width: 42px; height: 42px; border-radius: 50%; font-size: 20px; }
+  .d-body { flex: 1; overflow-y: auto; padding: 8px 28px; }
+  .row { display: flex; align-items: center; gap: 14px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .row .ic { font-size: 28px; }
+  .row .info { flex: 1; }
+  .row .info b { display: block; }
+  .row .info span { color: var(--muted); font-size: 14px; }
+  .qty { display: flex; align-items: center; gap: 10px; }
+  .qty button { background: #1a1a1a; color: #fff; width: 32px; height: 32px; border-radius: 8px; font-size: 16px; }
+  .pay {
+    display: inline-block; margin-top: 8px; background: var(--amber); color: #000;
+    font-weight: 700; font-size: 13px; padding: 7px 14px; border-radius: 999px;
+  }
+  .empty { color: var(--muted); text-align: center; padding: 60px 0; }
+  .d-foot { padding: 24px 28px 30px; border-top: 1px solid var(--line); }
+  .total { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; color: var(--muted); }
+  .total b { color: #fff; font-size: 30px; }
+  .checkout { width: 100%; background: var(--amber); color: #000; font-weight: 800; font-size: 17px; padding: 17px; border-radius: 999px; }
+  .note { color: #777; font-size: 12px; margin-top: 12px; text-align: center; }
+
+
+  /* LINK MINECRAFT ACCOUNT POP-UP */
+  .right { display: flex; align-items: center; gap: 12px; }
+  .user-btn {
+    background: #111; color: var(--text); border: 1px solid #2a2a2a; border-radius: 999px;
+    padding: 11px 18px; font-size: 15px; max-width: 220px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .user-btn:hover { border-color: var(--amber); }
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.82);
+    backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: min(440px, 100%); background: #0b0b0b; border: 1px solid #5b4210;
+    border-radius: 24px; padding: 36px 32px 30px; text-align: center;
+    box-shadow: 0 0 60px rgba(251,176,36,.12);
+  }
+  .modal h4 { font-size: 28px; font-weight: 900; margin-top: 8px; }
+  .modal p { color: var(--muted); margin-top: 10px; }
+  .modal input {
+    width: 100%; margin-top: 24px; padding: 16px 18px; border-radius: 14px;
+    border: 1px solid #2a2a2a; background: #111; color: #fff; font-size: 18px;
+    font-family: inherit; text-align: center; outline: none;
+  }
+  .modal input:focus { border-color: var(--amber); }
+  .modal .err { color: var(--muted); font-size: 14px; min-height: 20px; margin: 10px 0 8px; }
+  .modal .err.bad { color: #ff6b6b; }
+  .modal .err.good { color: #4ade80; font-weight: 700; }
+  .checkout:disabled { opacity: .6; cursor: wait; }
+  .modal .ghost-link { background: transparent; color: var(--muted); font-size: 14px; margin-top: 14px; }
+  .who { color: var(--amber); font-size: 13px; margin-bottom: 14px; }
+  .confirm-line { color: var(--amber); font-weight: 700; font-size: 15px; margin-top: 20px; }
+  #mcName2 { margin-top: 10px; }
+  .remember {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    color: #cfcfcf; font-size: 15px; margin-top: 16px; cursor: pointer;
+  }
+  .modal .remember input {
+    width: 18px; height: 18px; margin: 0; padding: 0; accent-color: var(--amber); cursor: pointer;
+  }
+
+
+  @media (max-width: 720px) {
+    .links { display: none; }
+    nav { padding: 0 16px; }
+    .user-btn { max-width: 140px; padding: 10px 12px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+
+<nav>
+  <a class="logo" data-go="home"><span class="brand-crown">♛</span> KING <span>SMP</span></a>
+  <div class="links">
+    <a data-go="home">Home</a>
+    <a data-go="keys">Key Store</a>
+    <a data-go="ranks">Rank Store</a>
+    <a data-go="support">Help</a>
+  </div>
+  <div class="right">
+    <button class="user-btn" id="userBtn">Link account</button>
+    <button class="cart-btn" id="openCart">Cart <b id="count">0</b></button>
+  </div>
+</nav>
+
+
+<header class="hero" id="home">
+  <div class="king"><div class="hero-crown">♛</div></div>
+  <h1>KING SMP OFFICIAL STORE<br><span class="grad">THE KINGDOM AWAITS</span></h1>
+  <p>Crowns, crates, and royal ranks. Claim your place in the kingdom.</p>
+  <div class="cta">
+    <a class="btn primary" data-go="keys">Browse keys</a>
+    <a class="btn ghost" data-go="ranks">Browse ranks</a>
+  </div>
+  <div class="scroll">SCROLL TO EXPLORE<i>↓</i></div>
+</header>
+
+
+<section id="keys">
+  <div class="eyebrow">CHOOSE YOUR UPGRADE</div>
+  <h2>CRATE STORE</h2>
+  <p class="sub">Choose your crate and discover your rewards.</p>
+  <div class="grid" id="keyGrid"></div>
+</section>
+
+
+<section id="ranks">
+  <div class="eyebrow">CHOOSE YOUR UPGRADE</div>
+  <h2>RANK STORE</h2>
+  <p class="sub">Pick the rank that fits you.</p>
+  <div class="grid" id="rankGrid"></div>
+</section>
+<section id="support" style="max-width:1100px; margin:0 auto; padding:50px 28px 70px; text-align:center; scroll-margin-top:72px;">
+  <div class="eyebrow">Need a hand?</div>
+  <h2>Help &amp; Support</h2>
+  <p class="sub">Make a Ticket in here for help</p>
+  <p style="margin-top:24px;">
+    <a id="discordLink" class="btn primary" href="" aria-disabled="true" onclick="return false;">Discord link coming soon</a>
+  </p>
+  <p class="sub" style="margin-top:22px; font-size:16px;">
+    If you need help, contact Kingy_bob, xavier48, kingboy32, or pruxul.
+  </p>
+</section>
+<footer>
+  King SMP is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.
+  All purchases are for in-game perks on the King SMP server.
+</footer>
+
+
+
+
+
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="d-head"><h4>Your cart</h4><button class="x" id="closeCart">✕</button></div>
+  <div class="d-body" id="cartBody"></div>
+  <div class="d-foot">
+    <div class="who" id="who"></div>
+    <div class="total"><span>Total</span><b id="total">$0.00</b></div>
+    <button class="checkout" id="checkout">Continue to checkout</button>
+    <div class="note" id="note"></div>
+  </div>
+</aside>
+
+
+<div class="modal-bg" id="linkBg">
+  <div class="modal" id="linkForm">
+    <div class="eyebrow">Welcome to King SMP</div>
+    <h4>Link Minecraft Account</h4>
+    <p>Enter your Minecraft username so your purchases go to the right player.</p>
+    <input id="mcName" type="text" maxlength="16" placeholder="Minecraft username" spellcheck="false" autocapitalize="off">
+    <div id="confirmWrap" style="display:none">
+      <div class="confirm-line">Are you sure, Type it in again to confirm</div>
+      <input id="mcName2" type="text" maxlength="16" placeholder="Type your username again" spellcheck="false" autocapitalize="off">
+    </div>
+    <label class="remember"><input type="checkbox" id="remember" checked> Remember me on this device</label>
+    <div class="err" id="linkErr"></div>
+    <button class="checkout" id="linkBtn" type="button">Link account</button>
+    <button class="ghost-link" type="button" id="linkCancel" style="display:none">Cancel</button>
+  </div>
+</div>
+
+
+<script>
+/* =====================================================================
+   EDIT THIS PART: items, prices, perks, and your checkout links.
+   Paste each item's checkout link (e.g. from Tebex) into "url".
+   ===================================================================== */
+const KEYS = [
+  { id: "elite", name: "Elite Crate", theme: "k-elite", price: null, tag: "A royal Elite crate", perks: [], url: "" },
+  { id: "mythic", name: "Mythic Crate", theme: "k-mythic", price: null, tag: "A Mythic crate", perks: [], url: "" },
+  { id: "legendary", name: "Legendary Crate", theme: "k-legendary", price: null, tag: "A Legendary crate", perks: [], url: "" },
+  { id: "kingcrate", name: "King Crate", theme: "k-xmas", price: null, tag: "The King's exclusive crate", perks: [], url: "" }
+];
+
+const RANKS = [
+  { id: "snowman", name: "Snowman", icon: "☃️", price: null, tag: "LIMITED TIME CHRISTMAS RANK", theme: "k-xmas", perks: [], url: "" },
+  { id: "grinch", name: "Grinch", icon: "🎄", price: null, tag: "LIMITED TIME CHRISTMAS RANK", theme: "k-xmas", perks: [], url: "" },
+  { id: "santa", name: "Santa", icon: "🎅", price: null, tag: "LIMITED TIME CHRISTMAS RANK", theme: "k-xmas", perks: [], url: "" },
+  { id: "prince", name: "Prince", icon: "👑", price: null, tag: "PERMANENT RANK", theme: "k-legendary", perks: [], url: "" },
+  { id: "king", name: "King", icon: "♛", price: null, tag: "PERMANENT RANK", theme: "k-king", perks: [], url: "" }
+];
+
+/* ===================================================================== */
+
+
+const ALL = [...KEYS, ...RANKS];
+let cart = {}; // id -> qty
+
+
+try { cart = JSON.parse(localStorage.getItem("kingSmpCart") || "{}"); } catch (e) {}
+function save() { try { localStorage.setItem("kingSmpCart", JSON.stringify(cart)); } catch (e) {} }
+
+
+const $ = (id) => document.getElementById(id);
+const money = (n) => "$" + n.toFixed(2);
+
+
+function cardHTML(p) {
+  return `
+    <div class="card ${p.badge ? "hot" : ""} ${p.theme || ""}">
+      ${p.theme === "k-xmas" ? `<div class="fall"></div>` : ""}
+      ${p.badge ? `<div class="badge">${p.badge}</div>` : ""}
+      ${p.icon ? `<div class="icon">${p.icon}</div>` : ""}
+      <h3>${p.name}</h3>
+      ${p.tag ? `<div class="tag">${p.tag}</div>` : ""}
+      ${p.perks.length
+        ? `<ul>${p.perks.map((x) => `<li>${x}</li>`).join("")}</ul>`
+        : `<div style="flex:1;min-height:28px"></div>`}
+      <div class="buy">
+        <div class="price">${p.price == null ? "NA" : money(p.price)}</div>
+        ${p.price == null
+          ? `<button class="add" disabled>Unavailable</button>`
+          : `<button class="add" data-add="${p.id}">Add to cart</button>`}
+      </div>
+    </div>`;
+}
+$("keyGrid").innerHTML = KEYS.map(cardHTML).join("");
+$("rankGrid").innerHTML = RANKS.map(cardHTML).join("");
+
+
+/* Falling snowflakes and presents inside the Christmas key card */
+const SNOW = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/></svg>';
+function presentSVG(box, ribbon) {
+  return '<svg viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="12" rx="1.5" fill="' + box + '"/>' +
+    '<rect x="2" y="7" width="20" height="5" rx="1.5" fill="' + box + '"/>' +
+    '<rect x="10.5" y="7" width="3" height="15" fill="' + ribbon + '"/>' +
+    '<path d="M12 7C9 1 4 4 8 7M12 7C15 1 20 4 16 7" stroke="' + ribbon + '" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+}
+const GIFTS = [["#ef4444", "#22c55e"], ["#22c55e", "#ef4444"], ["#facc15", "#ef4444"]];
+document.querySelectorAll(".fall").forEach((box) => {
+  for (let i = 0; i < 18; i++) {
+    const gift = i % 3 === 0;
+    const size = gift ? 16 + Math.random() * 8 : 9 + Math.random() * 12;
+    const f = document.createElement("span");
+    f.className = "flake";
+    f.style.left = Math.random() * 92 + "%";
+    f.style.width = f.style.height = size + "px";
+    f.style.animationDuration = 6 + Math.random() * 6 + "s";
+    f.style.animationDelay = -Math.random() * 12 + "s";
+    const inner = document.createElement("i");
+    inner.style.animationDuration = 2 + Math.random() * 2.5 + "s";
+    const g = GIFTS[i % GIFTS.length];
+    inner.innerHTML = gift ? presentSVG(g[0], g[1]) : SNOW;
+    f.appendChild(inner);
+    box.appendChild(f);
+  }
+});
+
+
+function render() {
+  const ids = Object.keys(cart).filter(
+    (id) => cart[id] > 0 && ALL.find((p) => p.id === id)
+  );
+
+
+  const count = ids.reduce((s, id) => s + cart[id], 0);
+  const total = ids.reduce(
+    (s, id) => s + cart[id] * (ALL.find((p) => p.id === id).price || 0),
+    0
+  );
+
+
+  $("count").textContent = count;
+  $("total").textContent = ids.some(id => ALL.find(p => p.id === id).price == null) ? "NA" : money(total);
+
+
+  if (!ids.length) {
+    $("cartBody").innerHTML = '<div class="empty">Your cart is empty.</div>';
+    $("note").textContent = "";
+    return;
+  }
+
+
+  $("cartBody").innerHTML = ids.map((id) => {
+    const p = ALL.find((x) => x.id === id);
+    return `
+      <div class="row">
+        ${p.icon ? `<div class="ic">${p.icon}</div>` : ""}
+        <div class="info">
+          <b>${p.name}</b><span>${p.price == null ? "NA" : money(p.price)}</span>
+        </div>
+        <div class="qty">
+          <button data-dec="${id}">−</button>
+          <span>${cart[id]}</span>
+          <button data-inc="${id}">+</button>
+        </div>
+      </div>`;
+  }).join("");
+
+
+  $("note").textContent =
+    "Your whole cart will be paid for together in one secure checkout.";
+}
+
+
+function openCart(open) {
+  $("drawer").classList.toggle("open", open);
+  $("overlay").classList.toggle("open", open);
+}
+
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-add],[data-inc],[data-dec],[data-go]");
+  if (!t) return;
+  if (t.dataset.add) { cart[t.dataset.add] = (cart[t.dataset.add] || 0) + 1; save(); render(); openCart(true); }
+  if (t.dataset.inc) { cart[t.dataset.inc]++; save(); render(); }
+  if (t.dataset.dec) { cart[t.dataset.dec]--; if (cart[t.dataset.dec] <= 0) delete cart[t.dataset.dec]; save(); render(); }
+  if (t.dataset.go) { const el = $(t.dataset.go); if (el) el.scrollIntoView({ behavior: "smooth" }); }
+});
+$("openCart").onclick = () => openCart(true);
+$("closeCart").onclick = () => openCart(false);
+$("overlay").onclick = () => openCart(false);
+
+
+
+
+$("checkout").onclick = () => {
+  const ids = Object.keys(cart).filter(
+    (id) => cart[id] > 0
+  );
+
+
+  if (!ids.length) {
+    $("note").textContent = "Add something to your cart first.";
+    return;
+  }
+  if (ids.some(id => ALL.find(p => p.id === id)?.price == null)) {
+    $("note").textContent = "Prices and checkout are being configured. Please check back soon.";
+    return;
+  }
+
+
+  if (!mcUser || !NAME_RE.test(mcUser)) {
+    $("note").textContent = "Please link your Minecraft account first.";
+    openLink(true);
+    return;
+  }
+
+
+  const checkoutForm = document.createElement("form");
+  checkoutForm.method = "POST";
+  checkoutForm.action = "https://script.google.com/macros/s/AKfycbzEIKCRMtMSguoD33fHqX0BljlumyR5N8qKcIJz4ZSM8nA29AA1KLE-sZxrfh7rHj6_/exec";
+
+
+  const cartInput = document.createElement("input");
+  cartInput.type = "hidden";
+  cartInput.name = "cart";
+  cartInput.value = JSON.stringify(cart);
+
+
+  const usernameInput = document.createElement("input");
+  usernameInput.type = "hidden";
+  usernameInput.name = "minecraft_username";
+  usernameInput.value = mcUser;
+
+
+  checkoutForm.appendChild(cartInput);
+  checkoutForm.appendChild(usernameInput);
+  document.body.appendChild(checkoutForm);
+
+
+  $("note").textContent = "Opening secure Stripe checkout...";
+  checkoutForm.submit();
+};
+
+
+
+
+render();
+
+
+/* ---- Link Minecraft Account pop-up ---- */
+const NAME_RE = /^[A-Za-z0-9_]{3,16}$/;
+let mcUser = "";
+let remember = true;
+let confirming = false; // true once the "type it in again" step is showing
+try {
+  const saved = localStorage.getItem("kingSmpUser");
+  if (saved && NAME_RE.test(saved)) mcUser = saved;
+} catch (e) {}
+
+
+function showUser() {
+  $("userBtn").textContent = mcUser ? "Playing as " + mcUser : "Link account";
+  $("who").textContent = mcUser ? "Delivering to: " + mcUser + ". Enter this exact name at checkout." : "";
+}
+function openLink(required) {
+  $("linkBg").classList.add("open");
+  $("linkCancel").style.display = required ? "none" : "inline-block";
+  $("mcName").value = mcUser;
+  $("remember").checked = remember;
+  resetConfirm();
+  setTimeout(() => $("mcName").focus(), 50);
+}
+function closeLink() { $("linkBg").classList.remove("open"); }
+
+
+function setMsg(text, kind) {
+  const el = $("linkErr");
+  el.textContent = text;
+  el.className = "err" + (kind ? " " + kind : "");
+}
+
+
+/* Hides the "type it in again" step and clears it */
+function resetConfirm() {
+  confirming = false;
+  $("confirmWrap").style.display = "none";
+  $("mcName2").value = "";
+  setMsg("", "");
+}
+
+
+/* Takes the visitor back to the home section at the top of the page */
+function goHome() {
+  openCart(false);
+  const el = $("home");
+  if (el) el.scrollIntoView({ behavior: "smooth" });
+}
+
+
+function submitLink() {
+  const v = $("mcName").value.trim();
+  if (!NAME_RE.test(v)) {
+    setMsg("Enter your Minecraft username (3-16 letters, numbers or underscores).", "bad");
+    return;
+  }
+  if (!confirming) {
+    // First press: ask them to type it in again
+    confirming = true;
+    setMsg("", "");
+    $("confirmWrap").style.display = "block";
+    $("mcName2").value = "";
+    $("mcName2").focus();
+    return;
+  }
+  if ($("mcName2").value.trim().toLowerCase() !== v.toLowerCase()) {
+    setMsg("Those names don't match. Type it in again to confirm.", "bad");
+    return;
+  }
+  mcUser = v;
+  remember = $("remember").checked;
+  try {
+    if (remember) localStorage.setItem("kingSmpUser", mcUser);
+    else localStorage.removeItem("kingSmpUser");
+  } catch (err) {}
+  showUser();
+  closeLink();
+  goHome();
+}
+// Plain button click + Enter key (a <form> submit can be blocked inside embedded pages)
+$("linkBtn").addEventListener("click", submitLink);
+["mcName", "mcName2"].forEach((id) => {
+  $(id).addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); submitLink(); }
+  });
+});
+$("userBtn").onclick = () => openLink(false);
+$("linkCancel").onclick = closeLink;
+$("mcName").addEventListener("input", resetConfirm); // changing the name starts the confirm step over
+
+
+showUser();
+if (!mcUser) openLink(true);
+</script>
+</body>
+</html>
