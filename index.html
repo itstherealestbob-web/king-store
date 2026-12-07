@@ -210,9 +210,35 @@
     from { transform: translateX(-12px) rotate(-30deg); }
     to   { transform: translateX(12px) rotate(30deg); }
   }
+  /* King Key: gold crowns drift down instead of Christmas decorations. */
+  .card.k-kingcrate {
+    border: 2px solid #d9b45b;
+    background: linear-gradient(145deg, #2a210d, #101713 68%);
+    overflow: hidden;
+    animation: kingCrateGlow 3.5s ease-in-out infinite alternate;
+  }
+  .card.k-kingcrate > *:not(.fall) { position: relative; z-index: 1; }
+  @keyframes kingCrateGlow {
+    from { border-color: #f4d477; box-shadow: 0 0 25px rgba(217,180,91,.26); }
+    to { border-color: #9b762a; box-shadow: 0 0 16px rgba(217,180,91,.12); }
+  }
+  .crown-particle {
+    position: absolute;
+    top: -12%;
+    color: #e7c35e;
+    line-height: 1;
+    text-shadow: 0 0 9px rgba(231,195,94,.65);
+    animation: crownDrop linear infinite;
+    pointer-events: none;
+  }
+  @keyframes crownDrop {
+    from { top: -12%; transform: translateY(-8px) rotate(-18deg); }
+    to { top: 110%; transform: translateY(8px) rotate(18deg); }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .card.k-elite, .card.k-mythic, .card.k-legendary, .card.k-spawner,
-    .card.k-random, .card.k-xmas, .flake, .flake i { animation: none; }
+    .card.k-random, .card.k-xmas, .card.k-kingcrate, .flake, .flake i, .crown-particle { animation: none; }
   }
 
 
@@ -349,8 +375,8 @@
 
 <section id="keys">
   <div class="eyebrow">CHOOSE YOUR UPGRADE</div>
-  <h2>CRATE STORE</h2>
-  <p class="sub">Choose your crate and discover your rewards.</p>
+  <h2>KEY STORE</h2>
+  <p class="sub">Choose your key and discover your rewards.</p>
   <div class="grid" id="keyGrid"></div>
 </section>
 
@@ -422,15 +448,15 @@
 const CHECKOUT_ENDPOINT = "https://script.google.com/macros/s/AKfycbzCM9nav39wWHc4DOhTI-H2KrkPFmsQxm569uHhEsVnH0T08mY8bPZJ1ngx9QQhL-bH/exec";
 
 const KEYS = [
-  { id: "elite", name: "Elite Crate", theme: "k-elite", price: 2, tag: "A royal Elite crate", perks: [], url: "" },
-  { id: "mythic", name: "Mythic Crate", theme: "k-mythic", price: 4, tag: "A Mythic crate", perks: [], url: "" },
-  { id: "legendary", name: "Legendary Crate", theme: "k-legendary", price: 6, tag: "A Legendary crate", perks: [], url: "" },
-  { id: "kingcrate", name: "King Crate", theme: "k-xmas", price: 8, tag: "The King's exclusive crate", perks: [], url: "" }
+  { id: "elite", name: "Elite Key", theme: "k-elite", price: 2, tag: "A royal Elite key", perks: [], url: "" },
+  { id: "mythic", name: "Mythic Key", theme: "k-mythic", price: 4, tag: "A Mythic key", perks: [], url: "" },
+  { id: "legendary", name: "Legendary Key", theme: "k-legendary", price: 6, tag: "A Legendary key", perks: [], url: "" },
+  { id: "kingcrate", name: "King Key", theme: "k-kingcrate", price: 8, tag: "The King's exclusive key", perks: [], url: "" }
 ];
 
 const RANKS = [
   { id: "snowflake", name: "Snowflake Rank", icon: "❄️", price: 7, tag: "LIMITED TIME CHRISTMAS RANK", theme: "k-xmas", perks: ["7 Homes", "Snowflake Kit", "$50M"], url: "" },
-  { id: "grinch", name: "Grinch Rank", icon: "🎄", price: null, tag: "COMING SOON", theme: "k-xmas", perks: ["Grinch Kit", "Snowflake Kit", "$100M", "7+ Homes", "Limited time to buy"], url: "" },
+  { id: "grinch", name: "Grinch Rank", icon: "🎄", price: 13, tag: "LIMITED TIME CHRISTMAS RANK", theme: "k-xmas", perks: ["Grinch Kit", "Snowflake Kit", "$100M", "7+ Homes", "Limited time to buy"], url: "" },
   { id: "santa", name: "Santa Rank", icon: "🎅", price: 20, tag: "LIMITED TIME CHRISTMAS RANK", theme: "k-xmas", perks: ["Santa Kit", "All Kits", "$200M", "20+ Homes", "Limited time to buy"], url: "" },
   { id: "prince", name: "Prince Rank", icon: "👑", price: 10, tag: "PERMANENT RANK", theme: "k-legendary", perks: ["Prince Kit", "Snowflake Kit", "Grinch Kit", "$75M", "5+ Homes"], url: "" },
   { id: "king", name: "King Rank", icon: "♛", price: 15, tag: "PERMANENT RANK", theme: "k-king", perks: ["Grinch Kit", "Snowflake Kit", "$125M", "King Kit", "10+ Homes", "Prince Kit"], url: "" },
@@ -454,7 +480,7 @@ const money = (n) => "$" + n.toFixed(2);
 function cardHTML(p) {
   return `
     <div class="card ${p.badge ? "hot" : ""} ${p.theme || ""}">
-      ${p.theme === "k-xmas" ? `<div class="fall"></div>` : ""}
+      ${p.id === "kingcrate" ? `<div class="fall crown-fall"></div>` : p.theme === "k-xmas" ? `<div class="fall"></div>` : ""}
       ${p.badge ? `<div class="badge">${p.badge}</div>` : ""}
       ${p.icon ? `<div class="icon">${p.icon}</div>` : ""}
       <h3>${p.name}</h3>
@@ -474,7 +500,7 @@ $("keyGrid").innerHTML = KEYS.map(cardHTML).join("");
 $("rankGrid").innerHTML = RANKS.map(cardHTML).join("");
 
 
-/* Falling snowflakes and presents inside the Christmas key card */
+/* Falling crowns inside the King Key; snowflakes and presents remain on Christmas rank cards. */
 const SNOW = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/></svg>';
 function presentSVG(box, ribbon) {
   return '<svg viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="12" rx="1.5" fill="' + box + '"/>' +
@@ -484,6 +510,20 @@ function presentSVG(box, ribbon) {
 }
 const GIFTS = [["#ef4444", "#22c55e"], ["#22c55e", "#ef4444"], ["#facc15", "#ef4444"]];
 document.querySelectorAll(".fall").forEach((box) => {
+  if (box.classList.contains("crown-fall")) {
+    for (let i = 0; i < 16; i++) {
+      const crown = document.createElement("span");
+      crown.className = "crown-particle";
+      crown.textContent = "♛";
+      crown.style.left = Math.random() * 94 + "%";
+      crown.style.fontSize = 16 + Math.random() * 17 + "px";
+      crown.style.animationDuration = 5 + Math.random() * 6 + "s";
+      crown.style.animationDelay = -Math.random() * 10 + "s";
+      crown.style.opacity = 0.35 + Math.random() * 0.55;
+      box.appendChild(crown);
+    }
+    return;
+  }
   for (let i = 0; i < 18; i++) {
     const gift = i % 3 === 0;
     const size = gift ? 16 + Math.random() * 8 : 9 + Math.random() * 12;
@@ -594,9 +634,9 @@ $("checkout").onclick = () => {
   form.target = "_top";
   form.style.display = "none";
   const fields = {
-    cart: JSON.stringify(Object.fromEntries(ids.map((id) => [id, cart[id]]))),
+    cart: JSON.stringify(ids.map((id) => ({ id, quantity: cart[id] }))),
     minecraft_username: mcUser,
-    return_url: window.location.href.split("?")[0]
+    store_url: window.location.href.split("?")[0]
   };
   Object.entries(fields).forEach(([name, value]) => {
     const input = document.createElement("input");
