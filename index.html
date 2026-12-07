@@ -419,18 +419,18 @@
    Paste each item's checkout link (e.g. from Tebex) into "url".
    ===================================================================== */
 const KEYS = [
-  { id: "elite", name: "Elite Crate", theme: "k-elite", price: 2, tag: "A royal Elite crate", perks: [], url: "" },
-  { id: "mythic", name: "Mythic Crate", theme: "k-mythic", price: 4, tag: "A Mythic crate", perks: [], url: "" },
-  { id: "legendary", name: "Legendary Crate", theme: "k-legendary", price: 6, tag: "A Legendary crate", perks: [], url: "" },
-  { id: "kingcrate", name: "King Crate", theme: "k-xmas", price: 8, tag: "The King's exclusive crate", perks: [], url: "" }
+  { id: "elite", name: "Elite Crate", theme: "k-elite", price: 2, tag: "A royal Elite crate", perks: [], url: "https://buy.stripe.com/00w28sevIfdm73H5F6ejK07" },
+  { id: "mythic", name: "Mythic Crate", theme: "k-mythic", price: 4, tag: "A Mythic crate", perks: [], url: "https://buy.stripe.com/4gMeVe3R4c1a4VzaZqejK06" },
+  { id: "legendary", name: "Legendary Crate", theme: "k-legendary", price: 6, tag: "A Legendary crate", perks: [], url: "https://buy.stripe.com/8x2eVe2N04yI4Vz5F6ejK05" },
+  { id: "kingcrate", name: "King Crate", theme: "k-xmas", price: 8, tag: "The King's exclusive crate", perks: [], url: "https://buy.stripe.com/cNi28s5Zc8OY3Rv6JaejK04" }
 ];
 
 const RANKS = [
-  { id: "snowflake", name: "Snowflake Rank", icon: "❄️", price: 7, tag: "LIMITED TIME CHRISTMAS RANK", theme: "k-xmas", perks: ["7 Homes", "Snowflake Kit", "$50M"], url: "" },,
-  { id: "grinch", name: "Grinch Rank", icon: "🎄", price: 13, tag: "LIMITED TIME CHRISTMAS RANK", theme: "k-xmas", perks: ["Grinch Kit", "Snowflake Kit", "$100M", "7+ Homes", "Limited time to buy"], url: "" },,
-  { id: "santa", name: "Santa Rank", icon: "🎅", price: 20, tag: "LIMITED TIME CHRISTMAS RANK", theme: "k-xmas", perks: ["Santa Kit", "All Kits", "$200M", "20+ Homes", "Limited time to buy"], url: "" },,
-  { id: "prince", name: "Prince Rank", icon: "👑", price: 10, tag: "PERMANENT RANK", theme: "k-legendary", perks: ["Prince Kit", "$75M", "5+ Homes"], url: "" },,
-  { id: "king", name: "King Rank", icon: "♛", price: 15, tag: "PERMANENT RANK", theme: "k-king", perks: ["$125M", "King Kit", "10+ Homes", "Prince Kit"], url: "" },
+  { id: "snowflake", name: "Snowflake Rank", icon: "❄️", price: 7, tag: "LIMITED TIME CHRISTMAS RANK", theme: "k-xmas", perks: ["7 Homes", "Snowflake Kit", "$50M"], url: "https://buy.stripe.com/dRm28sgDQfdm73H6JaejK03" },
+  { id: "grinch", name: "Grinch Rank", icon: "🎄", price: 13, tag: "LIMITED TIME CHRISTMAS RANK", theme: "k-xmas", perks: ["Grinch Kit", "Snowflake Kit", "$100M", "7+ Homes", "Limited time to buy"], url: "" },
+  { id: "santa", name: "Santa Rank", icon: "🎅", price: 20, tag: "LIMITED TIME CHRISTMAS RANK", theme: "k-xmas", perks: ["Santa Kit", "All Kits", "$200M", "20+ Homes", "Limited time to buy"], url: "https://buy.stripe.com/28E7sM3R44yI87LffGejK02" },
+  { id: "prince", name: "Prince Rank", icon: "👑", price: 10, tag: "PERMANENT RANK", theme: "k-legendary", perks: ["Prince Kit", "Snowflake Kit", "Grinch Kit", "$75M", "5+ Homes"], url: "https://buy.stripe.com/7sY6oIdrE6GQew9ffGejK01" },
+  { id: "king", name: "King Rank", icon: "♛", price: 15, tag: "PERMANENT RANK", theme: "k-king", perks: ["Grinch Kit", "Snowflake Kit", "$125M", "King Kit", "10+ Homes", "Prince Kit"], url: "https://buy.stripe.com/eVqcN6evIc1a87L8RiejK00" },
 ];
 
 /* ===================================================================== */
@@ -575,7 +575,18 @@ $("checkout").onclick = () => {
     return;
   }
 
-  $("note").textContent = "Checkout is temporarily unavailable. Please check back soon.";
+  if (ids.length !== 1 || cart[ids[0]] !== 1) {
+    $("note").textContent = "Stripe checkout links are separate. Please keep just one item in your cart (quantity 1), then checkout.";
+    return;
+  }
+
+  const product = ALL.find((p) => p.id === ids[0]);
+  if (!product || !product.url) {
+    $("note").textContent = "A Stripe checkout link has not been added for this item yet. Please contact staff.";
+    return;
+  }
+
+  window.location.href = product.url;
 };
 
 
