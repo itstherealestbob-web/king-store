@@ -418,21 +418,22 @@
    EDIT THIS PART: items, prices, perks, and your checkout links.
    Paste each item's checkout link (e.g. from Tebex) into "url".
    ===================================================================== */
-const CHECKOUT_ENDPOINT = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+// Google Apps Script Web App endpoint. Keep this URL public; never put Stripe keys here.
+const CHECKOUT_ENDPOINT = "https://script.google.com/macros/s/AKfycbzCM9nav39wWHc4DOhTI-H2KrkPFmsQxm569uHhEsVnH0T08mY8bPZJ1ngx9QQhL-bH/exec";
 
 const KEYS = [
-  { id: "elite", name: "Elite Crate", theme: "k-elite", price: 2, priceId: "price_1Uk9UDLKGoPcjgjRDCqG4MrX", tag: "A royal Elite crate", perks: [], url: "" },
-  { id: "mythic", name: "Mythic Crate", theme: "k-mythic", price: 4, priceId: "price_1Uk9UWLKGoPcjgjRt6nuGJAC", tag: "A Mythic crate", perks: [], url: "" },
-  { id: "legendary", name: "Legendary Crate", theme: "k-legendary", price: 6, priceId: "price_1Uk9UoLKGoPcjgjR6CAu2MO4", tag: "A Legendary crate", perks: [], url: "" },
-  { id: "kingcrate", name: "King Key", theme: "k-xmas", price: 8, priceId: "price_1Uk9V3LKGoPcjgjRdU72Fy0T", tag: "The King's exclusive key", perks: [], url: "" }
+  { id: "elite", name: "Elite Crate", theme: "k-elite", price: 2, tag: "A royal Elite crate", perks: [], url: "" },
+  { id: "mythic", name: "Mythic Crate", theme: "k-mythic", price: 4, tag: "A Mythic crate", perks: [], url: "" },
+  { id: "legendary", name: "Legendary Crate", theme: "k-legendary", price: 6, tag: "A Legendary crate", perks: [], url: "" },
+  { id: "kingcrate", name: "King Crate", theme: "k-xmas", price: 8, tag: "The King's exclusive crate", perks: [], url: "" }
 ];
 
 const RANKS = [
-  { id: "snowflake", name: "Snowflake Rank", icon: "❄️", price: 7, priceId: "price_1Uk9VYLKGoPcjgjRdgCE0PR9", tag: "LIMITED TIME CHRISTMAS RANK", theme: "k-xmas", perks: ["7 Homes", "Snowflake Kit", "$50M"], url: "" },,
-  { id: "grinch", name: "Grinch Rank", icon: "🎄", price: 13, tag: "LIMITED TIME CHRISTMAS RANK", theme: "k-xmas", perks: ["Grinch Kit", "Snowflake Kit", "$100M", "7+ Homes", "Limited time to buy"], url: "" },,
-  { id: "santa", name: "Santa Rank", icon: "🎅", price: 20, priceId: "price_1Uk9W5LKGoPcjgjRgrPKtl7v", tag: "LIMITED TIME CHRISTMAS RANK", theme: "k-xmas", perks: ["Santa Kit", "All Kits", "$200M", "20+ Homes", "Limited time to buy"], url: "" },,
-  { id: "prince", name: "Prince Rank", icon: "👑", price: 10, priceId: "price_1Uk9WMLKGoPcjgjRaP7ivKWe", tag: "PERMANENT RANK", theme: "k-legendary", perks: ["Prince Kit", "Snowflake Kit", "Grinch Kit", "$75M", "5+ Homes"], url: "" },,
-  { id: "king", name: "King Rank", icon: "♛", price: 15, priceId: "price_1Uk9WdLKGoPcjgjRUgUVkzwC", tag: "PERMANENT RANK", theme: "k-king", perks: ["Grinch Kit", "Snowflake Kit", "$125M", "King Kit", "10+ Homes", "Prince Kit"], url: "" },
+  { id: "snowflake", name: "Snowflake Rank", icon: "❄️", price: 7, tag: "LIMITED TIME CHRISTMAS RANK", theme: "k-xmas", perks: ["7 Homes", "Snowflake Kit", "$50M"], url: "" },
+  { id: "grinch", name: "Grinch Rank", icon: "🎄", price: null, tag: "COMING SOON", theme: "k-xmas", perks: ["Grinch Kit", "Snowflake Kit", "$100M", "7+ Homes", "Limited time to buy"], url: "" },
+  { id: "santa", name: "Santa Rank", icon: "🎅", price: 20, tag: "LIMITED TIME CHRISTMAS RANK", theme: "k-xmas", perks: ["Santa Kit", "All Kits", "$200M", "20+ Homes", "Limited time to buy"], url: "" },
+  { id: "prince", name: "Prince Rank", icon: "👑", price: 10, tag: "PERMANENT RANK", theme: "k-legendary", perks: ["Prince Kit", "Snowflake Kit", "Grinch Kit", "$75M", "5+ Homes"], url: "" },
+  { id: "king", name: "King Rank", icon: "♛", price: 15, tag: "PERMANENT RANK", theme: "k-king", perks: ["Grinch Kit", "Snowflake Kit", "$125M", "King Kit", "10+ Homes", "Prince Kit"], url: "" },
 ];
 
 /* ===================================================================== */
@@ -570,42 +571,43 @@ $("overlay").onclick = () => openCart(false);
 
 
 $("checkout").onclick = () => {
-  const ids = Object.keys(cart).filter((id) => cart[id] > 0 && ALL.some(p => p.id === id));
+  const ids = Object.keys(cart).filter((id) => cart[id] > 0 && ALL.some((p) => p.id === id && p.price != null));
+
   if (!ids.length) {
-    $("note").textContent = "Add something to your cart first.";
+    $("note").textContent = "Add an available item to your cart first.";
     return;
   }
-  if (!mcUser) {
-    openCart(false);
+  if (!mcUser || !NAME_RE.test(mcUser)) {
+    $("note").textContent = "Link your Minecraft account before checkout.";
     openLink(true);
     return;
   }
-  if (!CHECKOUT_ENDPOINT || CHECKOUT_ENDPOINT.includes("PASTE_YOUR_")) {
-    $("note").textContent = "Checkout setup is not finished yet. Add your Apps Script Web App URL to CHECKOUT_ENDPOINT.";
+  if (!CHECKOUT_ENDPOINT || !CHECKOUT_ENDPOINT.endsWith("/exec")) {
+    $("note").textContent = "Checkout setup is incomplete. Please contact staff.";
     return;
   }
-  const missing = ids.filter(id => !ALL.find(p => p.id === id).priceId);
-  if (missing.length) {
-    $("note").textContent = "One item in your cart is not connected to Stripe yet (Grinch Rank). Remove it to continue, or ask the store owner to connect its payment link.";
-    return;
-  }
+
+  // A normal HTML form POST avoids browser CORS restrictions with Apps Script.
   const form = document.createElement("form");
   form.method = "POST";
   form.action = CHECKOUT_ENDPOINT;
   form.target = "_top";
+  form.style.display = "none";
   const fields = {
-    cart: JSON.stringify(ids.map(id => ({ id, quantity: cart[id] }))),
+    cart: JSON.stringify(Object.fromEntries(ids.map((id) => [id, cart[id]]))),
     minecraft_username: mcUser,
-    store_url: window.location.origin + window.location.pathname
+    return_url: window.location.href.split("?")[0]
   };
   Object.entries(fields).forEach(([name, value]) => {
     const input = document.createElement("input");
-    input.type = "hidden"; input.name = name; input.value = value;
+    input.type = "hidden";
+    input.name = name;
+    input.value = value;
     form.appendChild(input);
   });
   document.body.appendChild(form);
+  $("note").textContent = "Opening secure Stripe checkout…";
   $("checkout").disabled = true;
-  $("checkout").textContent = "Opening secure checkout...";
   form.submit();
 };
 
