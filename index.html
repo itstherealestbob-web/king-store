@@ -32,14 +32,14 @@ footer{padding:30px 0 40px;color:#77736c;font-size:11px}.foot{display:flex;align
 <header><div class="wrap nav">
 <a class="brand" href="#home" aria-label="King Development home"><span class="brand-mark">♛</span><span>KING <span>DEVELOPMENT</span></span></a>
 <nav class="navlinks" aria-label="Main navigation"><a href="#services">Services</a><a href="#process">Process</a><a href="#work">Portfolio</a><a href="#contact">Contact</a></nav>
-<div class="nav-actions"><a class="cart-link" href="#cart" aria-label="Open cart">Cart <span id="cart-count">0</span></a><a class="nav-cta" href="https://discord.gg/jd5GyGFYjs" target="_blank" rel="noopener">Start a project ↗</a></div>
+<div class="nav-actions"><a class="cart-link" href="#cart" aria-label="Open cart">Cart <span id="cart-count">0</span></a><a class="nav-cta" href="https://discord.gg/nwBU6VDrPg" target="_blank" rel="noopener">Start a project ↗</a></div>
 </div></header>
 <main>
 <section class="hero" id="home"><div class="wrap"><div class="hero-inner">
 <div class="eyebrow">Independent Minecraft development</div>
 <h1>Built with purpose.<br><em>Made for your server.</em></h1>
 <p>Custom Minecraft plugins, server systems and development work — designed around the way your community actually plays.</p>
-<div class="actions"><a class="btn btn-gold" href="#services">Explore services</a><a class="btn btn-line" href="https://discord.gg/jd5GyGFYjs" target="_blank" rel="noopener">Discuss a project</a></div>
+<div class="actions"><a class="btn btn-gold" href="#services">Explore services</a><a class="btn btn-line" href="https://discord.gg/nwBU6VDrPg" target="_blank" rel="noopener">Discuss a project</a></div>
 <div class="hero-note">Plugins · Server systems · Custom development</div>
 </div></div></section>
 <div class="trust"><div class="wrap trust-inner"><div class="trust-item"><span class="dot"></span>Built around your requirements</div><div class="trust-item"><span class="dot"></span>Clear scope before work begins</div><div class="trust-item"><span class="dot"></span>Direct support through Discord</div></div></div>
@@ -70,10 +70,10 @@ footer{padding:30px 0 40px;color:#77736c;font-size:11px}.foot{display:flex;align
 <div class="project-stack"><div class="project small"><div class="project-label">In development</div><h3>Server systems</h3><p>Real configuration and gameplay work — not concept mockups.</p></div><div class="project small"><div class="project-label">Coming soon</div><h3>Build showcase</h3><p>More completed work will be added as the portfolio grows.</p></div></div>
 </div>
 </div></section>
-<div class="cta-band" id="contact"><div class="wrap cta-inner"><div><div class="eyebrow">Have something in mind?</div><h2>Let's build your next system.</h2><p>Tell us what you need and get a clear quote before work begins.</p></div><a class="btn btn-gold" href="https://discord.gg/jd5GyGFYjs" target="_blank" rel="noopener">Contact on Discord ↗</a></div></div>
+<div class="cta-band" id="contact"><div class="wrap cta-inner"><div><div class="eyebrow">Have something in mind?</div><h2>Let's build your next system.</h2><p>Tell us what you need and get a clear quote before work begins.</p></div><a class="btn btn-gold" href="https://discord.gg/nwBU6VDrPg" target="_blank" rel="noopener">Contact on Discord ↗</a></div></div>
 </main>
 <div id="app-pages" class="hidden"></div>
-<footer><div class="wrap foot"><div><div class="foot-brand">KING DEVELOPMENT</div><div>Independent Minecraft development services.</div></div><div class="foot-links"><a href="#services">Services</a><a href="#process">Process</a><a href="#work">Portfolio</a><a href="https://discord.gg/jd5GyGFYjs" target="_blank" rel="noopener">Discord</a></div><div>© <span id="year"></span> King Development</div></div></footer>
+<footer><div class="wrap foot"><div><div class="foot-brand">KING DEVELOPMENT</div><div>Independent Minecraft development services.</div></div><div class="foot-links"><a href="#services">Services</a><a href="#process">Process</a><a href="#work">Portfolio</a><a href="https://discord.gg/nwBU6VDrPg" target="_blank" rel="noopener">Discord</a></div><div>© <span id="year"></span> King Development</div></div></footer>
 <script>
 document.getElementById("year").textContent=new Date().getFullYear();
 const catalog = {
@@ -102,7 +102,7 @@ function renderCart(){
  let body=cart.length?cart.map((item,index)=>{const p=catalog[item.id];return '<div class="cart-row"><div><h3>'+p.name+' × '+item.qty+'</h3><p>'+(item.notes?item.notes.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"):"No project notes added")+'</p><a class="remove-btn" href="'+p.checkout+'" target="_blank" rel="noopener">Checkout one package with Stripe ↗</a><br><button class="remove-btn" data-remove="'+index+'">Remove</button></div><strong>'+money(p.price*item.qty)+'</strong></div>';}).join(""):'<div class="empty-cart"><h2>Your cart is empty</h2><p>Choose a development service to start your request.</p><a class="btn btn-gold" href="#services">Browse services</a></div>';
  appPages.innerHTML=pageStart()+'<div class="eyebrow">Your selection</div><h1 class="page-title">Your cart.</h1><p class="page-lead">Review the services and project notes you’ve added.</p><div class="cart-panel" style="margin-top:32px">'+body+(cart.length?'<div class="cart-total"><span>Estimated total</span><strong>'+money(total)+'</strong></div><div class="page-actions"><button class="btn btn-gold" id="request-order">Request order on Discord ↗</button><a class="btn btn-line" href="#services">Continue browsing</a></div><p class="notice">Each Stripe link charges one package at a time; repeat checkout for additional quantities. Custom requests are quote-first: we will agree on the scope and price before sending a separate payment link. Do not pay for custom work before approval.</p>':'')+'</div></div>';
  appPages.querySelectorAll("[data-remove]").forEach(btn=>btn.addEventListener("click",()=>{cart.splice(Number(btn.dataset.remove),1);saveCart();renderCart();}));
- const request=document.getElementById("request-order");if(request)request.addEventListener("click",()=>{const lines=cart.map(item=>catalog[item.id].name+" × "+item.qty+" — "+(item.notes||"No notes")).join("\n");const message="Hi! I'd like to request this King Development order:\n"+lines+"\nEstimated starting total: "+money(total);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(message).catch(()=>{});window.open("https://discord.gg/jd5GyGFYjs","_blank","noopener");alert("Your order summary has been copied. Paste it into our Discord ticket or message.");});
+ const request=document.getElementById("request-order");if(request)request.addEventListener("click",()=>{const lines=cart.map(item=>catalog[item.id].name+" × "+item.qty+" — "+(item.notes||"No notes")).join("\n");const message="Hi! I'd like to request this King Development order:\n"+lines+"\nEstimated starting total: "+money(total);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(message).catch(()=>{});window.open("https://discord.gg/nwBU6VDrPg","_blank","noopener");alert("Your order summary has been copied. Paste it into our Discord ticket or message.");});
 }
 function renderHome(){appPages.classList.add("hidden");originalMain.classList.remove("hidden");}
 function route(){const path=location.hash.slice(1);if(path==="cart"){originalMain.classList.add("hidden");appPages.classList.remove("hidden");renderCart();return;}if(path.startsWith("product/")){originalMain.classList.add("hidden");appPages.classList.remove("hidden");renderProduct(path.slice(8));return;}renderHome();}
